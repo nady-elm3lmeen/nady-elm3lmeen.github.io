@@ -492,7 +492,7 @@ const PH=[
 const VID=["v33","v34","v35","v36","v37","v38","v39","v40","v41","v42","v43","v44","v45","v46","v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32"];
 const P=[
  [0,"Seif Gad","",1,"GK"],
- [1,"Hamza Rady","",6,"RB"],[1,"Hamza Adel","","","RB"],[1,"Omar Salah","",5,"CB"],[1,"Karim Eliwa","",66,"CB"],[1,"El Sons","",4,"CB"],[1,"Mohamed Yasser","Shehaby",28,"LB"],[1,"Hesho","","","LB"],
+ [1,"Hamza Rady","",6,"RB"],[1,"Hamza Mohaned","",88,"RB"],[1,"Omar Salah","",5,"CB"],[1,"Karim Eliwa","",66,"CB"],[1,"Hassan Emad","El Sons",4,"CB"],[1,"Mohamed Yasser","Shehaby",28,"LB"],[1,"Hesho","","","LB"],
  [2,"Youssef Amr","Abo Ziad","","CDM","m/pl_yamr.jpg",[9,5,2]],[2,"Mazen Ayman","",69,"CM"],[2,"Youssef Taha","",8,"CAM"],[2,"Nour Mohamed","",17,"CAM"],[2,"Kareem Magdy","Koshary",22,"CAM","m/pl_kareem.jpg",[15,11,9]],
  [3,"Taher Essam","",9,"RW","m/pl_taher.jpg",[15,12,7]],[3,"Hady Shalaby","",7,"ST","m/pl_hady.jpg",[9,15,4]],[3,"Youssef Mohamed","Joxa",10,"LW","m/pl_joxa.jpg"]
 ];
@@ -503,10 +503,10 @@ const flag='<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Egypt">
 const star='<svg class="cstar" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".5" stop-color="#d9ae4a"/><stop offset="1" stop-color="#8a6418"/></linearGradient></defs><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 17.7l-6.4 3.5 1.4-7.2-5.3-5 7.2-.9z" fill="url(#sg)" stroke="#5a410f" stroke-width=".6"/></svg>';
 const LG=[9,5,3,1,29,6];
 const CAPT="Taher Essam";
-const FULL=["El Sons","Nour Mohamed","Mazen Ayman","Taher Essam","Hamza Adel"];
+const FULL=["Nour Mohamed","Mazen Ayman","Taher Essam","Hamza Adel"];
 const card=(no,name,nick,role,cls,img,st)=>`<div class="p ${cls||""}" tabindex="0" data-n="${esc(name)}">${star}<div class="fc"><i class="glare"></i><div class="ph">${img?`<img src="${esc(img)}" alt="${esc(name)}" loading="lazy">`:fig}<div class="side">${no!==""&&no!=null?`<span class="no">${esc(no)}</span>`:""}${name==CAPT?`<span class="cap" title="${esc(T[document.documentElement.lang].cap)}">C</span>`:""}${role&&cls!="staff"?`<span class="rl">${esc(role)}</span>`:""}<i class="dv"></i>${flag}<i class="cr" role="img" aria-label="El Ma3lmeen"></i></div></div><div class="nm" title="${esc(name)}">${esc(name)}${nick?`<span class="nk">"${esc(nick)}"</span>`:""}</div>${st?`<div class="stt">${st.map((v,i)=>`<span><b class="cu">${esc(v)}</b>${esc(T[document.documentElement.lang].st[i])}</span>`).join("")}</div>`:`<div class="cl">${esc(cls=="staff"?role:T[document.documentElement.lang].cl)}</div>`}</div></div>`;
 document.documentElement.style.setProperty("--crest",`url("${document.querySelector(".mark img").src}")`);
-const SLOTS=[[50,89,["Seif Gad"]],[16,68,["Mohamed Yasser","Hesho"]],[38,74,["El Sons"]],[62,74,["Karim Eliwa"]],[84,68,["Hamza Rady","Hamza Adel"]],[50,58,["Youssef Amr"]],[27,46,["Mazen Ayman"]],[73,46,["Youssef Taha"]],[50,36,["Kareem Magdy","Nour Mohamed"]],[17,20,["Youssef Mohamed"]],[50,13,["Hady Shalaby"]],[83,20,["Taher Essam"]]];
+const SLOTS=[[50,89,["Seif Gad"]],[16,68,["Mohamed Yasser","Hesho"]],[38,74,["Hassan Emad"]],[62,74,["Karim Eliwa"]],[84,68,["Hamza Rady","Hamza Mohaned"]],[50,58,["Youssef Amr"]],[27,46,["Mazen Ayman"]],[73,46,["Youssef Taha"]],[50,36,["Kareem Magdy","Nour Mohamed"]],[17,20,["Youssef Mohamed"]],[50,13,["Hady Shalaby"]],[83,20,["Taher Essam"]]];
 const short=p=>p[1];
 const pitch=()=>{const el=document.getElementById("pitch");el.setAttribute("aria-label",T[document.documentElement.lang].pitch);
  el.innerHTML='<svg class="lines" viewBox="0 0 68 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="64" height="96"/><line x1="2" y1="50" x2="66" y2="50"/><circle cx="34" cy="50" r="8"/><rect x="17" y="2" width="34" height="14"/><rect x="26" y="2" width="16" height="5"/><rect x="17" y="84" width="34" height="14"/><rect x="26" y="93" width="16" height="5"/></svg>'+
