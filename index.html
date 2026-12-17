@@ -316,6 +316,9 @@ html[lang=ar] .manifesto .mt{font-family:Cairo,sans-serif;font-weight:800;max-wi
 .fc .cap{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--gold2);color:#111;font:700 13px/1 Oswald,sans-serif;box-shadow:0 1px 6px #000}
 .spot .dot{position:relative}
 .capd{position:absolute;top:-6px;right:-8px;display:grid;place-items:center;width:18px;height:18px;border-radius:4px;background:#fff;color:#111;font:700 11px/1 Oswald,sans-serif;font-style:normal;box-shadow:0 1px 4px #000}
+.fc .nk{display:block;margin-top:1px}
+.spot .pn{font-size:10px}
+@media(min-width:700px){.spot .pn{font-size:12px}}
 </style>
 </head>
 <body>
@@ -501,10 +504,10 @@ const star='<svg class="cstar" viewBox="0 0 24 24" aria-hidden="true"><defs><lin
 const LG=[9,5,3,1,29,6];
 const CAPT="Taher Essam";
 const FULL=["El Sons","Nour Mohamed","Mazen Ayman","Taher Essam","Hamza Adel"];
-const card=(no,name,nick,role,cls,img,st)=>`<div class="p ${cls||""}" tabindex="0" data-n="${esc(name)}">${star}<div class="fc"><i class="glare"></i><div class="ph">${img?`<img src="${esc(img)}" alt="${esc(name)}" loading="lazy">`:fig}<div class="side">${no!==""&&no!=null?`<span class="no">${esc(no)}</span>`:""}${name==CAPT?`<span class="cap" title="${esc(T[document.documentElement.lang].cap)}">C</span>`:""}${role&&cls!="staff"?`<span class="rl">${esc(role)}</span>`:""}<i class="dv"></i>${flag}<i class="cr" role="img" aria-label="El Ma3lmeen"></i></div></div><div class="nm" title="${esc(name)}">${esc(cls=="staff"||FULL.includes(name)?name:(nick||name.trim().split(" ").pop()))}</div>${st?`<div class="stt">${st.map((v,i)=>`<span><b class="cu">${esc(v)}</b>${esc(T[document.documentElement.lang].st[i])}</span>`).join("")}</div>`:`<div class="cl">${esc(cls=="staff"?role:T[document.documentElement.lang].cl)}</div>`}</div></div>`;
+const card=(no,name,nick,role,cls,img,st)=>`<div class="p ${cls||""}" tabindex="0" data-n="${esc(name)}">${star}<div class="fc"><i class="glare"></i><div class="ph">${img?`<img src="${esc(img)}" alt="${esc(name)}" loading="lazy">`:fig}<div class="side">${no!==""&&no!=null?`<span class="no">${esc(no)}</span>`:""}${name==CAPT?`<span class="cap" title="${esc(T[document.documentElement.lang].cap)}">C</span>`:""}${role&&cls!="staff"?`<span class="rl">${esc(role)}</span>`:""}<i class="dv"></i>${flag}<i class="cr" role="img" aria-label="El Ma3lmeen"></i></div></div><div class="nm" title="${esc(name)}">${esc(name)}${nick?`<span class="nk">"${esc(nick)}"</span>`:""}</div>${st?`<div class="stt">${st.map((v,i)=>`<span><b class="cu">${esc(v)}</b>${esc(T[document.documentElement.lang].st[i])}</span>`).join("")}</div>`:`<div class="cl">${esc(cls=="staff"?role:T[document.documentElement.lang].cl)}</div>`}</div></div>`;
 document.documentElement.style.setProperty("--crest",`url("${document.querySelector(".mark img").src}")`);
 const SLOTS=[[50,89,["Seif Gad"]],[16,68,["Mohamed Yasser","Hesho"]],[38,74,["El Sons"]],[62,74,["Karim Eliwa"]],[84,68,["Hamza Rady","Hamza Adel"]],[50,58,["Youssef Amr"]],[27,46,["Mazen Ayman"]],[73,46,["Youssef Taha"]],[50,36,["Kareem Magdy","Nour Mohamed"]],[17,20,["Youssef Mohamed"]],[50,13,["Hady Shalaby"]],[83,20,["Taher Essam"]]];
-const short=p=>FULL.includes(p[1])?p[1]:(p[2]||p[1].trim().split(" ").pop());
+const short=p=>p[1];
 const pitch=()=>{const el=document.getElementById("pitch");el.setAttribute("aria-label",T[document.documentElement.lang].pitch);
  el.innerHTML='<svg class="lines" viewBox="0 0 68 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="64" height="96"/><line x1="2" y1="50" x2="66" y2="50"/><circle cx="34" cy="50" r="8"/><rect x="17" y="2" width="34" height="14"/><rect x="26" y="2" width="16" height="5"/><rect x="17" y="84" width="34" height="14"/><rect x="26" y="93" width="16" height="5"/></svg>'+
  SLOTS.map(([x,y,names],i)=>{const ps=names.map(n=>P.find(p=>p[1]==n)).filter(Boolean);if(!ps.length)return"";
